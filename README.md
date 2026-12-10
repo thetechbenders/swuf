@@ -11,6 +11,7 @@ SWUF is an independent Klipper fork focused on reliability and safety-related fi
 Drybox heating and heated printing remain on hold for the observed machine. The milestone covers startup only, and SWUF has no public release or general installation recommendation.
 
 - [Architecture](docs/SWUF/Architecture.md) describes the host, MCU and configuration boundaries.
+- [S1 Pro engineering findings and documentation gaps](docs/SWUF/S1-Pro-Engineering-Findings.md) records independently established hardware, factory firmware and recovery findings.
 - [Compatibility](docs/SWUF/Compatibility.md) records the intended models and the observed test profile.
 - [Validation](docs/SWUF/Validation.md) lists exact revisions, test instructions and evidence.
 - [Roadmap](docs/SWUF/Roadmap.md) tracks remaining qualification and held work.
