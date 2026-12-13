@@ -1,4 +1,4 @@
-# Inert supervisory lifecycle for Thermal Assist M0.
+# Inert supervisory lifecycle for Thermal Assist.
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
 from dataclasses import dataclass
@@ -21,6 +21,12 @@ class State(Enum):
 class Decision(Enum):
     ASSIST = 'assist'
     HANDOFF = 'handoff'
+
+
+@dataclass(frozen=True)
+class PolicyDecision:
+    decision: Decision
+    rationale: str
 
 
 @dataclass(frozen=True)
@@ -86,6 +92,8 @@ class Supervisor:
         self.last_transition = self._clock = eventtime
         self.termination_reason = None
         self.inputs = None
+        self.last_valid_observation = None
+        self.handoff_rationale = None
         self.workflow = 'unknown'
         self.stop_reason = None
         self._request = None
@@ -118,6 +126,8 @@ class Supervisor:
         self._request = (target, primary_revision, auxiliary_revision)
         self._request_outcome = 'none'
         self.inputs = None
+        self.last_valid_observation = None
+        self.handoff_rationale = None
         self.termination_reason = None
         self._transition(State.PREFLIGHT, 'explicit_request')
 
@@ -162,6 +172,14 @@ class Supervisor:
         context_valid = all(value is None or _finite(value)
                             for value in (snapshot.coupling, snapshot.residual_energy))
         self.inputs['policy_context'] = 'valid' if context_valid else 'invalid'
+        if context_valid and self.inputs['primary'] == self.inputs['auxiliary'] == 'valid':
+            self.last_valid_observation = {
+                'eventtime': eventtime,
+                'primary_sample_time': primary.sampled_at,
+                'primary_temperature': primary.temperature,
+                'auxiliary_sample_time': auxiliary.sampled_at,
+                'auxiliary_temperature': auxiliary.temperature,
+            }
         if self._request is None:
             return
         for role in ('primary', 'auxiliary'):
@@ -185,12 +203,26 @@ class Supervisor:
         if self.state is State.HANDOFF:
             self._transition(State.PRIMARY_ONLY, 'handoff_complete')
             return
+        request = self._request
         try:
             decision = self.policy.evaluate(snapshot)
         except Exception:
-            self._end(State.FAULT, 'policy_error')
+            if self._request is request:
+                self._end(State.FAULT, 'policy_error')
             return
+        if self._request is not request:
+            # A synchronous lifecycle callback can revoke the request while
+            # the policy is evaluating. Discard its result in that case.
+            return
+        rationale = 'policy_handoff'
+        if isinstance(decision, PolicyDecision):
+            rationale = decision.rationale
+            decision = decision.decision
+            if not isinstance(rationale, str) or not rationale.strip():
+                self._end(State.FAULT, 'invalid_policy_decision')
+                return
         if decision is Decision.HANDOFF:
+            self.handoff_rationale = rationale
             self._transition(State.HANDOFF, 'policy_handoff')
         elif decision is Decision.ASSIST:
             if self.state is State.PREFLIGHT:
@@ -241,6 +273,13 @@ class Supervisor:
             'last_transition_time': self.last_transition,
             'observed_workflow': self.workflow,
             'simulated_auxiliary_owned': self.state is State.ASSISTING,
+            'last_valid_observation': (None if self.last_valid_observation is None
+                                       else dict(self.last_valid_observation)),
+            'handoff_rationale': self.handoff_rationale,
+            'request_id': None,
+            'ownership_generation': None,
+            'cancellation_source': (self.termination_reason
+                                    if self.state is State.CANCELLED else None),
             'production_actuation_available': False,
             'stop_reason': self.stop_reason,
         }

@@ -1,4 +1,4 @@
-# Read-only Klipper status adapter for Thermal Assist M0.
+# Read-only Klipper status adapter for Thermal Assist.
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
 from .thermal_assist_core import Supervisor

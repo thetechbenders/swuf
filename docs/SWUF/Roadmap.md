@@ -8,7 +8,7 @@ Persistence work in [PR #4](https://github.com/thetechbenders/swuf/pull/4) and [
 
 ## Thermal Assist
 
-[Milestone M0](Thermal_Assist.md) adds the optional, non-actuating Klipper framework and inert policy comparison. M1 requires ownership and lifecycle integration, followed by separately authorized physical qualification before heated use.
+[Thermal Assist](Thermal_Assist.md) has a default-disabled Klipper status extension, an inert M1 replay of SWUF ownership and lifecycle contracts, and offline comparisons fitted to retained bed telemetry. M2 requires qualification of the target-write contract before any separately authorized physical work. Thermal-aware idle timeout remains a separate future feature. The current idle timeout remains authoritative.
 
 ## Qualification gates
 
