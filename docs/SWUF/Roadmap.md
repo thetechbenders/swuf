@@ -6,6 +6,10 @@ The accepted development tree includes bounded temperature waits, heater-admissi
 
 Persistence work in [PR #4](https://github.com/thetechbenders/swuf/pull/4) and [PR #6](https://github.com/thetechbenders/swuf/pull/6) remains held pending applicable timing and recovery qualification. [PR #8](https://github.com/thetechbenders/swuf/pull/8) is a separate research branch.
 
+## Thermal Assist
+
+[Milestone M0](Thermal_Assist.md) adds the optional, non-actuating Klipper framework and inert policy comparison. M1 requires ownership and lifecycle integration, followed by separately authorized physical qualification before heated use.
+
 ## Qualification gates
 
 | Gate | Status |
