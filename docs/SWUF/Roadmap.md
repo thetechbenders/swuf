@@ -19,3 +19,11 @@ Persistence work in [PR #4](https://github.com/thetechbenders/swuf/pull/4) and [
 | G7 – Hosted CI | Unavailable for the source-only integration. |
 
 The G-gates above and SW/N identifiers refer to the project's internal qualification and repair records; the descriptions below summarize their public status. SW-001 (drybox sample provenance) remains open for drybox sensor measurement time, validity and stale-data handling. N2 remains open for combined-sensor cadence and freshness on target. SW-015 remains open for remaining applicable target qualification.
+
+## Motion research
+
+[Project McRib M2-B](McRib.md) uses an offline shadow retimer and independent
+motion verifier to study whether phase-dependent STEP timing corrections
+survive stock SWUF compression. Subsequent offline research can narrow
+compression cost and receiver sensitivity. Hardware compatibility, measured
+timing limits and production integration remain open.
