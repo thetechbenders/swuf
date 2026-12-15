@@ -8,16 +8,18 @@ Changes intended for upstream Klipper follow the
 
 ### Build the documentation locally
 
-From the repository root with Python 3.12.16 and [uv](https://docs.astral.sh/uv/):
+From the repository root with CPython 3.12.x and [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv venv --python 3.12.16 .docs-venv
+uv venv --python 3.12 .docs-venv
 uv pip sync --python .docs-venv/bin/python --require-hashes docs/SWUF/requirements-docs.txt
 .docs-venv/bin/mkdocs build --strict
 .docs-venv/bin/python docs/SWUF/check_site.py site
 ```
 
-The static output is in `site/`. The repository's build guide gives local
+CPython 3.12.16 and 3.12.3 were verified with the pinned dependencies.
+Use a 3.12.x patch release that passes the hash-enforced install and the
+validation commands above. The static output is in `site/`. The repository's build guide gives local
 preview instructions and a separately authorized GitHub Pages proposal.
 
 ## Evidence for technical changes

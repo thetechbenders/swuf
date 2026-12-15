@@ -71,8 +71,8 @@ nav:
   - Compatibility and recovery: compatibility.md
   - Hardware:
       - System architecture: hardware/index.md
-      - Bed and thermal evidence: hardware/thermal.md
-  - Firmware features: firmware.md
-  - Engineering and roadmap: engineering.md
-  - Support: support.md
+      - Heated bed and power: hardware/thermal.md
+  - Firmware behavior: firmware.md
+  - Engineering and qualification: engineering.md
+  - Support and known issues: support.md
   - Contributing and licensing: contribute.md

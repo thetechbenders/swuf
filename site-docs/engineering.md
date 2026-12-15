@@ -19,15 +19,15 @@ The accepted development source passed 167 host tests in each order on the docum
 
 ## Thermal characterization
 
-Controlled single-machine observations used separate inner and outer targets. Interpreting them requires the starting temperature, sensor location, command timing and observation window. The figures are rounded maxima of firmware-reported zone temperatures.
+Controlled single-machine observations used separate inner and outer targets. Interpreting them requires the starting temperature, sensor location, command timing and observation window. Starting temperatures are firmware-reported readings at the start of each zone's active interval, or at the inner-zone start for the unheated outer zone. Peaks and elapsed times are rounded.
 
-| Observed experiment | Requested inner / outer | Observed inner / outer peak | Time to reach each active target |
-| --- | --- | --- | --- |
-| Inner-only run | 60 / 0 °C | 60.8 / 53.3 °C | 280 s inner |
-| Combined run | 60 / 60 °C | 61.4 / 61.1 °C | 166 s inner, 253 s outer |
-| Inner-only run | 90 / 0 °C | 90.5 / 76.1 °C | 906 s inner |
+| Observed experiment | Requested inner / outer | Start inner / outer | Observed inner / outer peak | Time to reach each active target |
+| --- | --- | --- | --- | --- |
+| Inner-only run | 60 / 0 °C | 25.22 / 25.08 °C | 60.8 / 53.3 °C | 280 s inner |
+| Combined run | 60 / 60 °C | 31.82 / 32.38 °C | 61.4 / 61.1 °C | 166 s inner, 253 s outer |
+| Inner-only run | 90 / 0 °C | 24.36 / 24.60 °C | 90.5 / 76.1 °C | 906 s inner |
 
-The outer zone warmed during both inner-only runs while its commanded duty stayed at zero. That pattern is consistent with substantial thermal coupling. The runs started at different temperatures. The 90 °C run exceeded its 300-second diagnostic time-to-target criterion and continued under an owner-approved protocol deviation. The ordinary idle timeout likely ended the active interval. The configured duration matched the time to the observed idle-state transition and target clear, while the independent command audit needed to prove attribution was unavailable.
+The outer zone warmed during both inner-only runs while its commanded duty stayed at zero. That pattern is consistent with substantial thermal coupling. The runs used different starting temperatures and heater configurations. These observations do not establish comparative heating speed or efficiency, or a physical heating-speed improvement from Thermal Assist. The 90 °C run exceeded its 300-second diagnostic time-to-target criterion and continued under an owner-approved protocol deviation. The ordinary idle timeout likely ended the active interval. The configured duration matched the time to the observed idle-state transition and target clear, while the independent command audit needed to prove attribution was unavailable.
 
 These captures describe thermistor readings. Surface measurements depend on instrument placement and method. Commanded duty is a host-side report. Actual current, independent protection effectiveness, uniformity and operating limits require separate evidence. The [heated-bed reference](hardware/thermal.md) describes the hardware interpretation.
 

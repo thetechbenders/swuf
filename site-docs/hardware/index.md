@@ -1,6 +1,6 @@
 # System architecture
 
-The FLSUN S1 Pro uses a Linux host, a motion mainboard and separate peripheral controllers. Autopsy examined one S1 Pro with factory release **1.0.1.10**. The recovered standard S1 image, the Open Source Edition (OSE), and SWUF provide separate comparison points. Treat each finding as specific to its evidence and revision. [FLSUN S1 Pro component guide](https://wiki.flsun3d.com/en/S1ProIntroductiontotheMainComponent) · [FLSUN published S1 Pro source](https://github.com/Flsun3d/S1-pro/tree/e8d37cff0248566302400d6d08ed9d78870e3a61/klipper)
+The FLSUN S1 Pro uses a Linux host, a motion mainboard and separate peripheral controllers. Autopsy examined one S1 Pro with factory release **1.0.1.10**. The recovered standard S1 image, the Open Source Edition (OSE), and SWUF provide separate comparison points. Treat each finding as specific to its evidence and revision. [FLSUN S1 Pro component guide](https://wiki.flsun3d.com/en/S1ProIntroductiontotheMainComponent) · [FLSUN S1 Pro specifications](https://flsun3d.com/pages/s1-pro) · [FLSUN published S1 Pro source](https://github.com/Flsun3d/S1-pro/tree/e8d37cff0248566302400d6d08ed9d78870e3a61/klipper)
 
 ```text
 Touchscreen and web interfaces

@@ -6,7 +6,49 @@ from collections import Counter
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 from urllib.parse import unquote, urljoin, urlsplit
+
+
+CSS_ESCAPE = r"\\(?:[0-9a-f]{1,6}(?:\r\n|[ \t\r\n\f])?|(?:\r\n|[\s\S]))"
+CSS_STRING = rf"""(?:"(?:{CSS_ESCAPE}|[^"\\\r\n\f])*"|'(?:{CSS_ESCAPE}|[^'\\\r\n\f])*')"""
+CSS_COMMENT = r"/\*[\s\S]*?(?:\*/|$)"
+CSS_GAP = rf"(?:[ \t\r\n\f]|{CSS_COMMENT})*"
+CSS_RESOURCE = re.compile(
+    rf"{CSS_COMMENT}"
+    rf"|@import\b{CSS_GAP}(?P<import>{CSS_STRING})"
+    rf"|(?<![\w-])url\({CSS_GAP}(?P<url>{CSS_STRING}|"
+    rf"""(?:{CSS_ESCAPE}|[^\\'"()\s])*){CSS_GAP}\)"""
+    rf"|{CSS_STRING}",
+    re.IGNORECASE,
+)
+
+
+def decode_css_escape(match):
+    value = match[0][1:]
+    if value in ("\n", "\r", "\r\n", "\f"):
+        return ""
+    if value[0] not in "0123456789abcdefABCDEF":
+        return value
+    codepoint = int(value.strip(), 16)
+    if codepoint == 0 or 0xD800 <= codepoint <= 0xDFFF or codepoint > 0x10FFFF:
+        return "\ufffd"
+    return chr(codepoint)
+
+
+def external_css_resources(css):
+    """Find literal URL tokens and quoted imports, skipping comments and strings."""
+    for match in CSS_RESOURCE.finditer(css):
+        value = match["import"] or match["url"]
+        if not value:
+            continue
+        if value[0] in "\"'":
+            value = value[1:-1]
+        value = re.sub(CSS_ESCAPE, decode_css_escape, value, flags=re.IGNORECASE)
+        # Browsers normalize backslashes in HTTP(S) URLs, including // URLs.
+        normalized = value.strip().replace("\\", "/")
+        if normalized.startswith("//") or urlsplit(normalized).scheme not in ("", "data"):
+            yield value
 
 
 class Page(HTMLParser):
@@ -16,6 +58,8 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = Counter()
         self.refs = []
+        self.inline_css = []
+        self.in_style = False
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -23,12 +67,24 @@ class Page(HTMLParser):
         values = dict(attrs)
         if values.get("id"):
             self.ids[values["id"]] += 1
+        if values.get("style"):
+            self.inline_css.append(values["style"])
+        if tag == "style":
+            self.in_style = True
         for attribute in ("href", "src"):
             if not values.get(attribute):
                 continue
             asset = (attribute == "src" or tag in ("link", "use")
                      and values.get("rel") != "canonical")
             self.refs.append((values[attribute], asset))
+
+    def handle_endtag(self, tag):
+        if tag == "style":
+            self.in_style = False
+
+    def handle_data(self, data):
+        if self.in_style:
+            self.inline_css.append(data)
 
 
 def local_ref(href, page, base):
@@ -59,6 +115,9 @@ def verify(root, base):
     counts = Counter(pages=len(docs))
     for path, page in docs.items():
         relative = path.relative_to(root).as_posix()
+        for css in page.inline_css:
+            for url in external_css_resources(css):
+                errors.append(f"{relative}: external CSS resource {url}")
         for name, count in page.ids.items():
             if count > 1:
                 errors.append(f"{relative}: duplicate id {name}")
@@ -82,6 +141,11 @@ def verify(root, base):
                         raise ValueError("missing fragment")
             except ValueError as error:
                 errors.append(f"{relative}: {href}: {error}")
+
+    for path in sorted(root.rglob("*.css")):
+        counts["stylesheets"] += 1
+        for url in external_css_resources(path.read_text(encoding="utf-8")):
+            errors.append(f"{path.relative_to(root)}: external CSS resource {url}")
 
     index = json.loads((root / "search/search_index.json").read_text("utf-8"))
     indexed = set()
