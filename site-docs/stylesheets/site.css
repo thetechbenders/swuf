@@ -1,0 +1,50 @@
+:root {
+  --md-text-font: "Inter", system-ui, sans-serif;
+  --md-code-font: "SFMono-Regular", Consolas, monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #142b35;
+  --md-accent-fg-color: #087363;
+  --md-typeset-a-color: #0a6b5d;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 205;
+  --md-primary-fg-color: #152b36;
+  --md-accent-fg-color: #76dbc2;
+  --md-typeset-a-color: #76dbc2;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--md-default-fg-color);
+  letter-spacing: -.025em;
+  font-weight: 700;
+}
+
+.md-typeset .swuf-intro {
+  border-block-start: .18rem solid var(--md-typeset-a-color);
+  padding-block-start: .8rem;
+  max-width: 60ch;
+}
+
+.md-typeset .swuf-intro h1 {
+  font-size: clamp(1.75rem, 4.2vw, 2.6rem);
+  margin-block-end: .38em;
+  line-height: 1.15;
+}
+
+.md-typeset .swuf-intro p {
+  font-size: .88rem;
+  margin-block: .55rem .9rem;
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-radius: .3rem;
+  padding: .85rem 1rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--md-default-fg-color--lightest);
+}
