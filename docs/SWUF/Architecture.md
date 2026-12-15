@@ -17,4 +17,4 @@ The [temperature-wait implementation](../../klippy/extras/temperature_wait.py) t
 
 The FLSUN [root template](../../config/FLSUN%20S1/printer.cfg) and [macro template](../../config/FLSUN%20S1/Configurations/macros.cfg) call commands supplied by the corresponding host revision. The root and macros must agree with the host for shutdown and blower cooldown. Active machine configuration also includes local overrides, calibration, saved state and its include graph.
 
-Keep a known-good source revision and the corresponding active configuration together in any separately approved recovery plan. See the [SW-016 compatibility guidance](../../README.md#flsun-s1-primary-blower-cooldown) and the [validation record](Validation.md).
+Keep a known-good source revision and the corresponding active configuration together in any separately approved recovery plan. See the [primary blower compatibility guidance](Compatibility.md#primary-blower-cooldown) and the [validation record](Validation.md). For the site’s hardware overview, see the [system architecture](../../site-docs/hardware/index.md).
