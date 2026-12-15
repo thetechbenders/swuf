@@ -30,6 +30,7 @@ current status and the [changelog](CHANGELOG.md) for integrated changes.
 - [SWUF documentation source](site-docs/index.md) · [Build the site locally](docs/SWUF/Documentation.md)
 - [Compatibility and recovery](docs/SWUF/Compatibility.md) · [Exact validation record](docs/SWUF/Validation.md)
 - [Architecture and matched configuration](docs/SWUF/Architecture.md) · [Primary blower cooldown](docs/SWUF/Compatibility.md#primary-blower-cooldown)
+- [S1 Pro engineering findings](docs/SWUF/S1-Pro-Engineering-Findings.md)
 - [Contributing](CONTRIBUTING.md) · [Report a SWUF defect](https://github.com/thetechbenders/swuf/issues)
 
 ## License and upstream attribution
