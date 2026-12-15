@@ -9,6 +9,7 @@ strict: true
 
 theme:
   name: material
+  custom_dir: site-theme
   language: en
   font: false
   icon:

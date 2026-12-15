@@ -2,8 +2,11 @@
 
 The SWUF site sources are in [site-docs](../../site-docs). [mkdocs.yml](../../mkdocs.yml)
 defines its navigation and theme. The inherited Klipper manual and its
-legacy site tooling remain under [docs](..). The SWUF build reads only
-`site-docs/` and excludes the upstream site's domain, analytics and assets.
+legacy site tooling remain under [docs](..). The SWUF build takes content
+from `site-docs/` and excludes the upstream site's domain, analytics and
+assets. The [theme override](../../site-theme/partials/source.html) keeps
+the repository link static, so readers need no GitHub API calls for the
+header to render.
 
 ## Local build
 
