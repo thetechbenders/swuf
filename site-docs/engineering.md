@@ -35,7 +35,7 @@ These captures describe thermistor readings. Surface measurements depend on inst
 
 ### Project Autopsy
 
-Autopsy compares the retained factory image, manufacturer material, public source and physical observations for one S1 Pro. It traced the stock boot layers, separate two-zone bed and power signals, drybox-specific control, peripheral motor interfaces and digital probe path. Stock factory software, the Open Source Edition and SWUF are separate evidence populations. The installed source lineage, power-domain coverage, motor control internals, force-processing behavior and full recovery path retain gaps. [Public findings draft](https://github.com/thetechbenders/swuf/pull/17) · [Manufacturer-published S1 Pro source](https://github.com/Flsun3d/S1-pro)
+Autopsy compares the retained factory image, manufacturer material, public source and physical observations for one S1 Pro. It traced the stock boot layers, separate two-zone bed and power signals, drybox-specific control, peripheral motor interfaces and digital probe path. Stock factory software, the Open Source Edition and SWUF are separate evidence populations. The installed source lineage, power-domain coverage, motor control internals, force-processing behavior and full recovery path retain gaps. [Public S1 Pro engineering findings](https://github.com/thetechbenders/swuf/blob/shockwave/stable/docs/SWUF/S1-Pro-Engineering-Findings.md) · [Manufacturer-published S1 Pro source](https://github.com/Flsun3d/S1-pro)
 
 ### Project Reflex
 
