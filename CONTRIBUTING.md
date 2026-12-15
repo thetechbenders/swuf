@@ -1,9 +1,18 @@
 # Contributing to SWUF
 
-SWUF follows the [Klipper contribution guide](docs/CONTRIBUTING.md) for code style, review expectations and upstream contributions. Keep SWUF-specific documentation in [docs/SWUF](docs/SWUF) and preserve upstream authorship and the [GNU GPL v3 license](COPYING).
+For SWUF changes, target `shockwave/stable` unless the relevant pull request
+specifies another base. State the exact source revision, affected behavior and
+configuration family, and what was verified. Keep evidence sanitized.
 
-1. Identify the exact source revision and target a focused change. For SWUF integrations, target `shockwave/stable` unless the relevant PR specifies a different base.
-2. State the observed behavior, expected behavior, affected source and configuration, and verification limits in the PR. Include the source revision and sanitized evidence.
-3. Use the documented [inert host tests](test/README.md) where applicable. Changes affecting hardware behavior require separately scoped qualification. Keep private printer logs, configuration and operational details out of the PR.
+- Public documentation site pages live in [site-docs](site-docs). Follow the
+  [site build and validation guide](docs/SWUF/Documentation.md). Preserve the
+  inherited Klipper manual and its attribution under [docs](docs).
+- Use the [inert host tests](test/README.md) where applicable. Keep software
+  checks and any separately scoped hardware acceptance distinct.
+- Report SWUF defects in the [SWUF issue tracker](https://github.com/thetechbenders/swuf/issues).
+  Omit credentials, private identifiers, and full active printer configurations.
 
-Changes intended for upstream Klipper follow its own contribution and contact process. Do not direct SWUF-specific defects to upstream Klipper or Guilouz; a dedicated SWUF reporting channel has not yet been established. See [Validation](docs/SWUF/Validation.md) for the SWUF evidence categories.
+SWUF follows the [Klipper contribution guide](docs/CONTRIBUTING.md) for code
+style and upstream work. Submit upstream-specific changes through Klipper's
+own process. Preserve original notices, authorship and the
+[GNU GPL v3 license](COPYING).

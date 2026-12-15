@@ -6,3 +6,5 @@ out
 klippy/.version
 *.DS_Store
 desktop.ini
+/site/
+/.docs-venv/

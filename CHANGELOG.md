@@ -19,7 +19,7 @@ See [heater configuration](docs/Config_Reference.md#heaters) and [G-code command
 
 ## Fan behavior and logging
 
-- Moved primary blower cooldown scheduling into the Klipper host. Matched macros fence stale cooldown at print start and preserve the fan demand restored during power-loss recovery. See the [compatibility and rollback guidance](README.md#flsun-s1-primary-blower-cooldown).
+- Moved primary blower cooldown scheduling into the Klipper host. Matched macros fence stale cooldown at print start and preserve the fan demand restored during power-loss recovery. See the [primary blower compatibility](docs/SWUF/Compatibility.md#primary-blower-cooldown).
 - Added bounded Klipper log rotation and retention for managed logs. See the [logging implementation](klippy/queuelogger.py) and [logging tests](test/unit/test_queuelogger.py).
 
 ## Validation milestone
