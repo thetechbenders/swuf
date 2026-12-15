@@ -16,6 +16,10 @@ See [validation](Validation.md) and the [development changelog](../../CHANGELOG.
 | Documentation | Build and validate the public SWUF site locally. Publication has a separate approval gate. |
 | Hardware compatibility | Broader S1/S1 Pro profiles, board revisions, boot/recovery and protection require independent evidence. |
 
+## Thermal Assist
+
+[Thermal Assist](Thermal_Assist.md) has a default-disabled Klipper status extension, an inert M1 replay of SWUF ownership and lifecycle contracts, and offline comparisons fitted to retained bed telemetry. M2 requires qualification of the target-write contract before any separately authorized physical work. Thermal-aware idle timeout remains a separate future feature. The current idle timeout remains authoritative.
+
 ## Qualification gates
 
 | Gate | Status |
