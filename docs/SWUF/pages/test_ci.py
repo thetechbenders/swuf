@@ -102,7 +102,8 @@ class ArtifactControls(unittest.TestCase):
 
     def test_rejects_inherited_files_and_symlinks(self):
         for name, message in (("CNAME", "inherited"), ("mkdocs.yml", "inherited"),
-                              ("overview.html", "unexpected HTML"), (".hidden", "unsupported")):
+                              ("overview.html", "unexpected HTML"), (".hidden", "unsupported"),
+                              ("printer.cfg", "unsupported artifact file type")):
             with self.subTest(path=name):
                 path = self.site / name
                 path.touch()

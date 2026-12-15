@@ -21,6 +21,8 @@ SITE_URL = "https://thetechbenders.github.io/swuf/"
 STABLE_REF = "refs/remotes/origin/shockwave/stable"
 DOC_PATHS = ("docs/", "site-docs/", "site-theme/", ".github/")
 DOC_FILES = {".gitignore", "mkdocs.yml", "README.md", "CONTRIBUTING.md", "CHANGELOG.md"}
+TEXT_ASSETS = {".html", ".css", ".js", ".json", ".xml", ".svg", ".map", ".txt"}
+MEDIA_ASSETS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2"}
 PRIVATE = {
     "private project reference": r"drive\.google\.com|docs\.google\.com|mem\.ai/|"
     r"shockwave-autopsy|swuf-coordination|/\.codex/|black[ -]hole",
@@ -109,11 +111,13 @@ def inspect_artifact(site, routes):
             continue
         if not stat.S_ISREG(mode.st_mode) or mode.st_nlink != 1:
             raise ValueError(f"non-regular or multiply linked artifact file: {name}")
-        data = item.read_bytes()
         ext = item.suffix.lower()
+        if ext not in TEXT_ASSETS | MEDIA_ASSETS and name != "sitemap.xml.gz":
+            raise ValueError(f"unsupported artifact file type: {name}")
+        data = item.read_bytes()
         if ext == ".html":
             found.add(name)
-        if ext in {".html", ".css", ".js", ".json", ".xml", ".svg", ".map", ".txt"}:
+        if ext in TEXT_ASSETS:
             content = data.decode("utf-8")
             for category, pattern in PRIVATE.items():
                 if re.search(pattern, content, re.IGNORECASE):

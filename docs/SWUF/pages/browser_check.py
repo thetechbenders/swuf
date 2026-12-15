@@ -1,6 +1,6 @@
 """Exercise the rendered site in isolated Chromium contexts over loopback."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import re
@@ -24,6 +24,11 @@ ROUTES = {
 
 class QuietHandler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+
+    def handle(self):
+        # Chromium can close a keep-alive socket when its context finishes.
+        with suppress(BrokenPipeError, ConnectionResetError):
+            super().handle()
 
     def log_message(self, *_):
         pass
