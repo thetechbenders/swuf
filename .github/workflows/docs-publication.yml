@@ -1,0 +1,108 @@
+name: Publish SWUF documentation
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full approved commit SHA from shockwave/stable
+        required: true
+        type: string
+      expected_manifest_sha256:
+        description: Previous accepted static manifest SHA-256 for rollback
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: swuf-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate approved stable source
+    if: github.ref == 'refs/heads/shockwave/stable' && github.repository == 'thetechbenders/swuf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
+    env:
+      SWUF_DOCS_SITE_URL: https://thetechbenders.github.io/swuf/
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the trusted dispatch revision and stable history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate input before selecting the source revision
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+        run: |
+          python3 docs/SWUF/pages/ci.py select "$SOURCE_SHA" "$EXPECTED_MANIFEST_SHA256"
+          git switch --detach "$SOURCE_SHA"
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+
+      - name: Install the selected source's locked documentation and browser dependencies
+        run: |
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/swuf-browser"
+          python -m venv "$RUNNER_TEMP/swuf-docs"
+          "$RUNNER_TEMP/swuf-docs/bin/python" -m pip install --require-hashes --only-binary=:all: \
+            -r docs/SWUF/requirements-docs.txt -r docs/SWUF/pages/requirements-browser.txt
+          "$RUNNER_TEMP/swuf-docs/bin/python" -m playwright install --only-shell chromium
+
+      - name: Build, validate and verify reproducibility
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
+        run: |
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/swuf-browser"
+          "$RUNNER_TEMP/swuf-docs/bin/python" docs/SWUF/pages/ci.py build \
+            --source "$SOURCE_SHA" --output "$RUNNER_TEMP/swuf-validated" \
+            --publication --expected-manifest "$EXPECTED_MANIFEST_SHA256"
+
+      - name: Bind the Pages artifact to this build attempt
+        id: artifact
+        run: echo "name=swuf-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Retain rollback receipt and manifest separately
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: swuf-pages-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/swuf-validated/evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload only the validated project site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ runner.temp }}/swuf-validated/swuf
+
+  deploy:
+    name: Deploy the validated artifact
+    needs: build
+    if: github.ref == 'refs/heads/shockwave/stable' && github.repository == 'thetechbenders/swuf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the artifact from this run
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}

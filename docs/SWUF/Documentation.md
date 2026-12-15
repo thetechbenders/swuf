@@ -47,4 +47,9 @@ uv pip compile --python-version 3.12 --universal --generate-hashes --no-header \
   --output-file docs/SWUF/requirements-docs.txt docs/SWUF/requirements-docs.in
 ```
 
-See the [proposed Pages publication plan](Pages-Publication.md) for deployment-specific review and authorization.
+Continuous integration pins CPython 3.12.16 and installs the separate
+[hashed Playwright lock](pages/requirements-browser.txt) alongside the
+documentation lock. Playwright installs the Chromium headless shell version
+associated with its pinned release in a runner-local browser directory.
+The [Pages publication guide](Pages-Publication.md) covers workflow review,
+activation, release verification and rollback.
